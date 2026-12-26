@@ -1,0 +1,128 @@
+[?9001h[?1004h[2J[?25l[2J[m[H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[H]0;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1207-868-0_26.1207.868.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe[?25h[?25l[36m[1m14:41:28   pg-fdw-lab / nodes[m
+------------------------------------------------------------------------------
+SELECT inet_server_port(), pg_backend_pid(), current_setting('server_version');
+role           port      pid   version
+coordinator   55420    30100   16.4
+shard_1       55421    37452   16.4
+shard_2       55422    37460   16.4[9;1HSELECT count(*), count(distinct sku), sum(cents) FROM sales;
+shard_1   rows= 300000  groups= 1000  total=  15028471605
+shard_2   rows= 300000  groups= 1000  total=  15028499540[32m[1m
+[OK] nodes
+[?25h[m[2J[?25l[H[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[H[?25h[36m[1m14:41:30   pg-fdw-lab / plans[m
+------------------------------------------------------------------------------
+EXPLAIN (ANALYZE, VERBOSE, BUFFERS, FORMAT JSON)
+B    Limit: 20 rows   root time: 268.948 ms
+  srv1  300000 rows   SELECT sku, cents FROM public.sales
+  srv2  300000 rows   SELECT sku, cents FROM public.sales
+D    Limit: 20 rows   root time: 50.851 ms
+  srv1    1000 rows   SELECT sku, sum(cents) FROM public.sales GROUP BY 1
+  srv2    1000 rows   SELECT sku, sum(cents) FROM public.sales GROUP BY 1
+Top 1: sku=769  revenue=30413167 cents[32m[1m
+[OK] plans
+[m[2J[?25l[H[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[H[?25h[36m[1m14:41:51   pg-fdw-lab / batch[m
+------------------------------------------------------------------------------
+groups/shard = 1000    rows/shard = 300000    repeats = 6
+fetch_size     detail ms    partial ms     ratio
+       100        465.98         53.37     8.73x
+       250        311.28         51.25     6.07x
+       500        269.77         51.87     5.20x
+      1000        239.59         52.42     4.57x
+      2500        218.44         51.82     4.22x
+      5000        223.46         50.81     4.40x
+     10000        223.66         51.08     4.38x
+     25000        214.95         52.30     4.11x[32m[1m
+[OK] batch
+[m[2J[?25l[H[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[H[?25h[36m[1m14:42:17   pg-fdw-lab / clients[m
+------------------------------------------------------------------------------
+mode: closed loop / 3 queries per session / 5 rounds
+clients    detail qps   partial qps   speedup
+      1          4.52         18.76     4.15x
+      2          6.73         31.62     4.70x
+      4         12.51         51.69     4.13x
+      8         23.48         98.37     4.19x[32m[1m
+[OK] clients
+[m[2J[?25l[H[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[H[?25h[36m[1m14:43:05   pg-fdw-lab / mixed[m
+------------------------------------------------------------------------------
+B: detail   D: both partial   H: only shard 1 partial
+  G1          G2         B (ms)      D (ms)      H (ms)
+    1000    300000         303.14      305.33      286.38
+   30000    300000         317.43      323.33      307.41
+  150000    300000         303.09      393.39      375.02
+  300000    300000         328.17      471.48      473.13
+8 interleaved rounds per pair; ordered Top 20 matched.[32m[1m
+[OK] mixed

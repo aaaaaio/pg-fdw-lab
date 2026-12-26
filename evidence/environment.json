@@ -1,0 +1,22 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.16",
+  "psycopg": "3.2.9",
+  "logical_cpus": 32,
+  "postgres": "PostgreSQL 16.4, compiled by Visual C++ build 1940, 64-bit",
+  "rows_per_shard": 300000,
+  "groups": [
+    1000,
+    30000,
+    300000
+  ],
+  "rounds": 12,
+  "seed": 2026,
+  "settings": {
+    "block_size": "8192",
+    "jit": "off",
+    "max_parallel_workers_per_gather": "0",
+    "shared_buffers": "16384",
+    "work_mem": "65536"
+  }
+}
